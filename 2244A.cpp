@@ -11,27 +11,18 @@ int main()
         cin >> n;
         string s;
         cin >> s;
-        int line = 0;
+        int ans = 0, temmp = 0;
         for (int i = 0; i < n; i++)
         {
-
             if (s[i] == '#')
             {
-                int temp = 1;
-                int j = i + 1;
-                for (j; j < n; j++)
-                {
-                    if (s[j] == '#')
-                        temp++;
-                    else
-                        break;
-                    line = max(line, temp);
-                    // cout << temp << endl;
-                }
-                i = j;
+                temmp++;
+                ans = max(temmp, ans);
             }
+            else
+                temmp = 0;
         }
-        cout << (line + 1) / 2 << endl;
+        cout << (ans + 1) / 2 << endl;
     }
     return 0;
 }
